@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekomandime | Biblioteka A.H.S</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0c0c0d;
+            --bg-secondary: #141415;
+            --bg-card: #1a1816;
+            --bg-wood: #2a2420;
+            --wood-dark: #1f1a16;
+            --wood-light: #3d3229;
+            --leather: #4a3f35;
+            --leather-dark: #2d2620;
+            --parchment: #f5e6d3;
+            --parchment-dim: #c9b8a0;
+            --ink: #1a1a1a;
+            --gold-dim: #b8956f;
+            --gold-muted: #d4b896;
+            --gold-bright: #ffd700;
+            --gold-glow: rgba(255, 215, 0, 0.3);
+            --blood: #4a2c2c;
+            --shadow: rgba(0,0,0,0.7);
+            --success: #4a7c59;
+            --success-bright: #5a9a6e;
+            --success-glow: rgba(74, 124, 89, 0.4);
+            --error: #8b4545;
+            --error-bright: #a85a5a;
+            --error-glow: rgba(139, 69, 69, 0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--bg-primary);
+            color: var(--parchment);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(0,0,0,0.03) 50px, rgba(0,0,0,0.03) 51px);
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0; width: 100%;
+            background: linear-gradient(180deg, var(--wood-dark) 0%, var(--bg-primary) 100%);
+            border-bottom: 3px solid var(--wood-light);
+            box-shadow: 0 4px 20px var(--shadow);
+            z-index: 100;
+            padding: 0.75rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--parchment);
+            border: 2px solid var(--gold-dim);
+            padding: 0.5rem 1.5rem;
+            background: var(--leather-dark);
+        }
+
+        .logo-icon {
+            width: 45px; height: 45px;
+            border: 2px solid var(--gold-dim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--gold-bright);
+            background: var(--wood-dark);
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .logo-text { 
+            font-family: 'Cinzel', serif; 
+            font-size: 1.1rem; 
+            letter-spacing: 0.15em; 
+            color: var(--gold-bright); 
+            text-shadow: 0 0 15px var(--gold-glow);
+        }
+        .logo-subtext { 
+            font-family: 'Cinzel', serif; 
+            font-size: 0.75rem; 
+            color: var(--parchment-dim); 
+            letter-spacing: 0.2em; 
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Cinzel', serif;
+            text-decoration: none;
+            color: var(--parchment-dim);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.75rem 1.25rem;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 1px solid var(--wood-light);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active { 
+            color: var(--gold-bright); 
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+        .nav-links a:hover::before, .nav-links a.active::before { opacity: 1; }
+        .nav-links a.active { 
+            background: rgba(139, 115, 85, 0.1); 
+            box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.05);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 100px;
+            min-height: calc(100vh - 100px);
+            padding: 4rem 2rem;
+            background: 
+                radial-gradient(ellipse at top, rgba(139, 115, 85, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom, rgba(255, 200, 100, 0.05) 0%, transparent 50%),
+                var(--bg-primary);
+        }
+
+        .page-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .page-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            letter-spacing: 0.1em;
+            color: var(--parchment);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .page-title span {
+            color: var(--gold-bright);
+            font-style: italic;
+            text-shadow: 
+                0 0 20px var(--gold-glow),
+                0 0 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .page-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            color: var(--parchment-dim);
+            font-style: italic;
+            text-shadow: 0 0 10px rgba(245, 230, 211, 0.1);
+        }
+
+        .moods-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .moods-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .mood-card {
+            background: var(--bg-card);
+            border: 1px solid var(--wood-light);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.3),
+                inset 0 0 30px rgba(139, 115, 85, 0.03);
+        }
+
+        .mood-card::before {
+            content: '';
+            position: absolute;
+            top: 6px; left: 6px; right: 6px; bottom: 6px;
+            border: 1px solid var(--wood-light);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mood-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold-dim);
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.4),
+                0 0 30px rgba(184, 149, 111, 0.1);
+        }
+
+        .mood-card:hover::before {
+            opacity: 0.3;
+        }
+
+        .mood-symbol {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--gold-dim);
+            margin-bottom: 1rem;
+            display: block;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 10px rgba(184, 149, 111, 0.2);
+        }
+
+        .mood-card:hover .mood-symbol {
+            color: var(--gold-bright);
+            text-shadow: 
+                0 0 15px var(--gold-glow),
+                0 0 30px rgba(255, 215, 0, 0.2);
+            transform: scale(1.1);
+        }
+
+        .mood-name {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            color: var(--parchment);
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .mood-card:hover .mood-name {
+            color: var(--gold-muted);
+            text-shadow: 0 0 10px rgba(212, 184, 150, 0.3);
+        }
+
+        .mood-count {
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            color: var(--parchment-dim);
+            margin-top: 0.5rem;
+            opacity: 0.8;
+        }
+
+        .results-section {
+            max-width: 1200px;
+            margin: 4rem auto 0;
+            display: none;
+        }
+
+        .results-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--wood-light);
+        }
+
+        .results-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--gold-bright);
+            text-shadow: 
+                0 0 15px var(--gold-glow),
+                0 0 30px rgba(255, 215, 0, 0.2);
+            letter-spacing: 0.1em;
+        }
+
+        .results-count {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--parchment-dim);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .books-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .book-result {
+            background: var(--bg-card);
+            border: 1px solid var(--wood-light);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 5px 20px rgba(0,0,0,0.3),
+                inset 0 0 20px rgba(139, 115, 85, 0.03);
+            position: relative;
+        }
+
+        .book-result:hover {
+            border-color: var(--gold-dim);
+            transform: translateY(-3px);
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.4),
+                0 0 20px rgba(184, 149, 111, 0.1);
+        }
+
+        .book-status {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .book-status.available {
+            background: var(--success-bright);
+            color: var(--success-bright);
+        }
+
+        .book-status.borrowed {
+            background: var(--error-bright);
+            color: var(--error-bright);
+        }
+
+        .book-result-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            color: var(--parchment);
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+            padding-right: 1.5rem;
+        }
+
+        .book-result:hover .book-result-title {
+            color: var(--gold-bright);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+        }
+
+        .book-result-author {
+            font-style: italic;
+            color: var(--gold-muted);
+            font-size: 0.95rem;
+            text-shadow: 0 0 5px rgba(212, 184, 150, 0.2);
+            margin-bottom: 0.75rem;
+        }
+
+        .book-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--parchment-dim);
+            border-top: 1px solid var(--wood-light);
+            padding-top: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .book-meta span {
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .btn-huazo {
+            display: inline-block;
+            margin-top: 1rem;
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.6rem 1.2rem;
+            background: linear-gradient(135deg, var(--leather) 0%, var(--wood-dark) 100%);
+            border: 1px solid var(--gold-dim);
+            color: var(--parchment);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-huazo:hover {
+            background: var(--success);
+            border-color: var(--success-bright);
+            color: var(--parchment-bright);
+            box-shadow: 0 0 15px var(--success-glow);
+        }
+
+        .btn-huazo.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            background: var(--wood-dark);
+            border-color: var(--error);
+            color: var(--error-bright);
+            pointer-events: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--wood-light);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--parchment-dim);
+            text-shadow: 0 0 10px rgba(245, 230, 211, 0.1);
+        }
+
+        @media (max-width: 1024px) {
+            .moods-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .moods-grid { grid-template-columns: 1fr; }
+            .page-title { font-size: 2rem; }
+            .books-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">A</div>
+                <div>
+                    <div class="logo-text">BIBLIOTEKA</div>
+                    <div class="logo-subtext">A.H.S</div>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Faqja Kryesore</a></li>
+                <li><a href="katalogu.html">Librat</a></li>
+                <li><a href="huazo.html">Huazo</a></li>
+                <li><a href="dhuro.html">Dhuro</a></li>
+                <li><a href="rekomandime.html" class="active">Rekomandime</a></li>
+                <li><a href="rregullat.html">Rregullat</a></li>
+                <li><a href="rrethnesh.html">Rreth Nesh</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="page-header">
+            <h1 class="page-title">Çfarë dëshironi të <span>ndjeni</span>?</h1>
+            <p class="page-subtitle">Zgjidhni gjendjen tuaj shpirtërore dhe arkiva do të gjejë librin e përsosur për ju</p>
+        </div>
+
+        <div class="moods-container">
+            <div class="moods-grid">
+                <div class="mood-card" onclick="showRecommendations('happy')">
+                    <span class="mood-symbol">☀</span>
+                    <span class="mood-name">I Lumtur</span>
+                    <div class="mood-count" id="count-happy"></div>
+                </div>
+                <div class="mood-card" onclick="showRecommendations('sad')">
+                    <span class="mood-symbol">☂</span>
+                    <span class="mood-name">Trishtim</span>
+                    <div class="mood-count" id="count-sad"></div>
+                </div>
+                <div class="mood-card" onclick="showRecommendations('adventure')">
+                    <span class="mood-symbol">✦</span>
+                    <span class="mood-name">Aventurë</span>
+                    <div class="mood-count" id="count-adventure"></div>
+                </div>
+                <div class="mood-card" onclick="showRecommendations('philosophical')">
+                    <span class="mood-symbol">◈</span>
+                    <span class="mood-name">Filozofik</span>
+                    <div class="mood-count" id="count-philosophical"></div>
+                </div>
+                <div class="mood-card" onclick="showRecommendations('love')">
+                    <span class="mood-symbol">♥</span>
+                    <span class="mood-name">Romantik</span>
+                    <div class="mood-count" id="count-love"></div>
+                </div>
+                <div class="mood-card" onclick="showRecommendations('mystery')">
+                    <span class="mood-symbol">?</span>
+                    <span class="mood-name">Mister</span>
+                    <div class="mood-count" id="count-mystery"></div>
+                </div>
+                <div class="mood-card" onclick="showRecommendations('inspired')">
+                    <span class="mood-symbol">⚔</span>
+                    <span class="mood-name">Motivuar</span>
+                    <div class="mood-count" id="count-inspired"></div>
+                </div>
+                <div class="mood-card" onclick="showRecommendations('peaceful')">
+                    <span class="mood-symbol">❋</span>
+                    <span class="mood-name">I Qetë</span>
+                    <div class="mood-count" id="count-peaceful"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-section" id="resultsSection">
+            <div class="results-header">
+                <h2 class="results-title" id="resultsTitle">Rekomandimet për ju</h2>
+                <p class="results-count" id="resultsCount"></p>
+            </div>
+            <div class="books-list" id="booksList"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p class="footer-quote">"Leximi është një udhëtim pa kthim drejt botëve të tjera."</p>
+    </footer>
+
+    <script>
+        // Të gjitha librat nga katalogu me zhanret e përshtatshme për rekomandime
+        const allBooks = [
+            { id: 1, title: "Fjalori i Shqipes së Sotme", author: "Akademia e Shkencave", genre: "Gjuhësi", year: 2006, status: "available", moods: ['peaceful', 'philosophical'] },
+            { id: 2, title: "Lahuta e Malcísë", author: "Gjergj Fishta", genre: "Epik", year: 1937, status: "available", moods: ['sad', 'inspired', 'adventure'] },
+            { id: 3, title: "Kush e solli Doruntinën", author: "Ismail Kadare", genre: "Mister", year: 1980, status: "borrowed", moods: ['mystery', 'love', 'adventure'] },
+            { id: 4, title: "Përbindëshi", author: "Ismail Kadare", genre: "Roman", year: 1965, status: "available", moods: ['mystery', 'philosophical', 'sad'] },
+            { id: 5, title: "Kronikë në Gur", author: "Ismail Kadare", genre: "Histori", year: 1971, status: "available", moods: ['adventure', 'philosophical', 'peaceful'] },
+            { id: 6, title: "Iliada", author: "Homer", genre: "Epik", year: "P.e.s.", status: "available", moods: ['adventure', 'inspired', 'happy'] },
+            { id: 7, title: "Komedia Hyjnore", author: "Dante Alighieri", genre: "Epik", year: 1320, status: "available", moods: ['philosophical', 'adventure', 'inspired'] },
+            { id: 8, title: "Zotëri i Xha Gorioit", author: "Honoré de Balzac", genre: "Roman", year: 1835, status: "available", moods: ['sad', 'philosophical'] },
+            { id: 9, title: "Zonja Bovari", author: "Gustave Flaubert", genre: "Roman", year: 1856, status: "available", moods: ['love', 'sad', 'philosophical'] },
+            { id: 10, title: "Medea", author: "Euripid", genre: "Dramë", year: "P.e.s.", status: "borrowed", moods: ['sad', 'mystery', 'philosophical'] },
+            { id: 11, title: "Odisea", author: "Homer", genre: "Epik", year: "P.e.s.", status: "available", moods: ['adventure', 'inspired', 'happy'] },
+            { id: 12, title: "Antigona", author: "Sofokliu", genre: "Dramë", year: "P.e.s.", status: "available", moods: ['sad', 'philosophical', 'inspired'] },
+            { id: 13, title: "Oresteia", author: "Eshili", genre: "Dramë", year: "P.e.s.", status: "available", moods: ['mystery', 'philosophical', 'sad'] },
+            { id: 14, title: "Edip Mbret", author: "Sofokliu", genre: "Dramë", year: "P.e.s.", status: "borrowed", moods: ['mystery', 'philosophical', 'sad'] },
+            { id: 15, title: "Bishti i Diellit", author: "Migjeni", genre: "Poezi", year: 1933, status: "available", moods: ['sad', 'inspired', 'peaceful'] },
+            { id: 16, title: "Vepra të zgjedhura", author: "Naim Frashëri", genre: "Poezi", year: 1900, status: "available", moods: ['happy', 'inspired', 'peaceful'] },
+            { id: 17, title: "Gjithësia në një grusht", author: "Gjergj Fishta", genre: "Poezi", year: 1925, status: "available", moods: ['inspired', 'philosophical', 'peaceful'] },
+            { id: 18, title: "Anës lumenjve", author: "Migjeni", genre: "Poezi", year: 1935, status: "available", moods: ['sad', 'peaceful', 'philosophical'] },
+            { id: 19, title: "Këngë të rinis", author: "Lasgush Poradeci", genre: "Poezi", year: 1937, status: "borrowed", moods: ['love', 'peaceful', 'happy'] },
+            { id: 20, title: "Himni i Flamurit", author: "Asdreni", genre: "Poezi", year: 1912, status: "available", moods: ['inspired', 'happy', 'peaceful'] },
+            { id: 21, title: "Faust", author: "Johann Wolfgang von Goethe", genre: "Dramë", year: 1808, status: "available", moods: ['philosophical', 'mystery', 'inspired'] },
+            { id: 22, title: "Krim dhe Ndëshkim", author: "Fjodor Dostojevski", genre: "Roman", year: 1866, status: "available", moods: ['mystery', 'philosophical', 'sad'] },
+            { id: 23, title: "Lufta dhe Paqja", author: "Lev Tolstoi", genre: "Roman", year: 1869, status: "borrowed", moods: ['adventure', 'philosophical', 'sad', 'happy'] },
+            { id: 24, title: "Gjenerali i Ushtrisë së Vdekur", author: "Ismail Kadare", genre: "Roman", year: 1963, status: "available", moods: ['mystery', 'philosophical', 'sad'] },
+            { id: 25, title: "Pranvera e Vonuar", author: "Ismail Kadare", genre: "Roman", year: 1973, status: "available", moods: ['love', 'sad', 'peaceful'] },
+            { id: 26, title: "Nëntori i një kryeqyteti", author: "Ismail Kadare", genre: "Histori", year: 1975, status: "available", moods: ['philosophical', 'peaceful', 'inspired'] }
+        ];
+
+        const moodNames = {
+            happy: 'Lumturia',
+            sad: 'Trishtimi',
+            adventure: 'Aventura',
+            philosophical: 'Filozofia',
+            love: 'Dashuria',
+            mystery: 'Misteri',
+            inspired: 'Inspirimi',
+            peaceful: 'Qetësia'
+        };
+
+        // Llogarit numrin e librave për çdo humor
+        function updateMoodCounts() {
+            const moods = ['happy', 'sad', 'adventure', 'philosophical', 'love', 'mystery', 'inspired', 'peaceful'];
+            moods.forEach(mood => {
+                const count = allBooks.filter(book => book.moods.includes(mood)).length;
+                const element = document.getElementById(`count-${mood}`);
+                if (element) {
+                    element.textContent = `${count} libra`;
+                }
+            });
+        }
+
+        function showRecommendations(mood) {
+            const section = document.getElementById('resultsSection');
+            const title = document.getElementById('resultsTitle');
+            const count = document.getElementById('resultsCount');
+            const list = document.getElementById('booksList');
+            
+            // Gjej librat për këtë humor
+            const books = allBooks.filter(book => book.moods.includes(mood));
+            
+            title.textContent = `Libra për ${moodNames[mood]}`;
+            count.textContent = `${books.length} rekomandime të përzgjedhura për ju`;
+            
+            list.innerHTML = books.map(book => `
+                <div class="book-result">
+                    <div class="book-status ${book.status}"></div>
+                    <h3 class="book-result-title">${book.title}</h3>
+                    <p class="book-result-author">${book.author}</p>
+                    <div class="book-meta">
+                        <span>${book.genre}</span>
+                        <span>${book.year}</span>
+                    </div>
+                    <a href="huazo.html?book=${book.id}" 
+                       class="btn-huazo ${book.status === 'borrowed' ? 'disabled' : ''}">
+                        ${book.status === 'available' ? 'Huazo Tani' : 'I Huazuar'}
+                    </a>
+                </div>
+            `).join('');
+            
+            section.classList.add('active');
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Inicializo numërimet kur ngarkohet faqja
+        updateMoodCounts();
+    </script>
+</body>
+</html>

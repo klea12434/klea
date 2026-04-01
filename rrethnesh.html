@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rreth Nesh | Biblioteka A.H.S</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0c0c0d;
+            --bg-secondary: #141415;
+            --bg-card: #1a1816;
+            --bg-wood: #2a2420;
+            --wood-dark: #1f1a16;
+            --wood-light: #3d3229;
+            --leather: #4a3f35;
+            --leather-dark: #2d2620;
+            --parchment: #d4c5b0;
+            --parchment-dim: #a89b8a;
+            --ink: #1a1a1a;
+            --gold-dim: #8b7355;
+            --gold-muted: #a68b6c;
+            --gold-bright: #c9a87c;
+            --blood: #4a2c2c;
+            --shadow: rgba(0,0,0,0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--bg-primary);
+            color: var(--parchment);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(0,0,0,0.03) 50px, rgba(0,0,0,0.03) 51px);
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0; width: 100%;
+            background: linear-gradient(180deg, var(--wood-dark) 0%, var(--bg-primary) 100%);
+            border-bottom: 3px solid var(--wood-light);
+            box-shadow: 0 4px 20px var(--shadow);
+            z-index: 100;
+            padding: 0.75rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--parchment);
+            border: 2px solid var(--gold-dim);
+            padding: 0.5rem 1.5rem;
+            background: var(--leather-dark);
+        }
+
+        .logo-icon {
+            width: 45px; height: 45px;
+            border: 2px solid var(--gold-dim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--gold-bright);
+            background: var(--wood-dark);
+        }
+
+        .logo-text { font-family: 'Cinzel', serif; font-size: 1.1rem; letter-spacing: 0.15em; color: var(--gold-bright); }
+        .logo-subtext { font-family: 'Cinzel', serif; font-size: 0.75rem; color: var(--parchment-dim); letter-spacing: 0.2em; }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Cinzel', serif;
+            text-decoration: none;
+            color: var(--parchment-dim);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.75rem 1.25rem;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 1px solid var(--wood-light);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: var(--gold-bright); }
+        .nav-links a:hover::before, .nav-links a.active::before { opacity: 1; }
+        .nav-links a.active { background: rgba(139, 115, 85, 0.1); }
+
+        /* Main Content */
+        main {
+            margin-top: 100px;
+            min-height: calc(100vh - 100px);
+            padding: 4rem 2rem;
+        }
+
+        /* Hero Section */
+        .about-hero {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 5rem;
+        }
+
+        .section-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            color: var(--gold-dim);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            letter-spacing: 0.1em;
+            color: var(--parchment);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-title span {
+            color: var(--gold-bright);
+        }
+
+        .about-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--parchment-dim);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.9;
+        }
+
+        .candles-display {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            padding: 2rem;
+            background: var(--wood-dark);
+            border: 1px solid var(--wood-light);
+            display: inline-flex;
+        }
+
+        .candle-large {
+            width: 35px;
+            height: 100px;
+            background: linear-gradient(180deg, #f5e6d3 0%, #d4c5b0 50%, #a89b8a 100%);
+            position: relative;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.15);
+        }
+
+        .candle-large::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 20px;
+            background: radial-gradient(ellipse at 30% 20%, #fff 0%, #ff9500 40%, #ff4500 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 4s infinite alternate;
+            box-shadow: 0 0 30px #ff9500, 0 0 60px rgba(255, 69, 0, 0.3);
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 1; }
+            25% { transform: translateX(-50%) scale(1.05) rotate(2deg); opacity: 0.95; }
+            50% { transform: translateX(-50%) scale(0.95) rotate(-1deg); opacity: 1; }
+            75% { transform: translateX(-50%) scale(1.02) rotate(1deg); opacity: 0.9; }
+        }
+
+        /* Content Grid */
+        .content-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .content-card {
+            background: var(--bg-card);
+            border: 1px solid var(--wood-light);
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid var(--wood-light);
+            opacity: 0.15;
+        }
+
+        .card-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.1em;
+            color: var(--parchment);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--wood-light);
+        }
+
+        .card-text {
+            color: var(--parchment-dim);
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 1rem;
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--wood-dark);
+            border: 1px solid var(--wood-light);
+            margin-bottom: 1rem;
+        }
+
+        .info-icon {
+            width: 45px; height: 45px;
+            border: 1px solid var(--gold-dim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            color: var(--gold-bright);
+            background: var(--leather-dark);
+            flex-shrink: 0;
+        }
+
+        .info-content h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            color: var(--gold-dim);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-content p {
+            color: var(--parchment);
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--wood-light);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--parchment-dim);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-copy {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            color: var(--wood-light);
+            letter-spacing: 0.15em;
+        }
+
+        @media (max-width: 1024px) {
+            .content-grid { grid-template-columns: 1fr; }
+            .about-title { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .candles-display { padding: 1.5rem; }
+            .candle-large { height: 80px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">A</div>
+                <div>
+                    <div class="logo-text">BIBLIOTEKA</div>
+                    <div class="logo-subtext">A.H.S</div>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Faqja Kryesore</a></li>
+                <li><a href="katalogu.html">Librat</a></li>
+                <li><a href="huazo.html">Huazo</a></li>
+                <li><a href="dhuro.html">Dhuro</a></li>
+                <li><a href="rekomandime.html">Rekomandime</a></li>
+                <li><a href="rregullat.html">Rregullat</a></li>
+                <li><a href="rrethnesh.html" class="active">Rreth Nesh</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="about-hero">
+            <div class="section-label">Historia Jonë</div>
+            <h1 class="about-title">Rreth <span>Nesh</span></h1>
+            <p class="about-quote">
+                "Një bibliotekë nuk është vetëm një koleksion librash — është vendi ku mendjet takohen, 
+                ëndrrat marrin formë dhe historia ruhet."
+            </p>
+            
+            <div class="candles-display">
+                <div class="candle-large"></div>
+                <div class="candle-large"></div>
+                <div class="candle-large"></div>
+            </div>
+        </section>
+
+        <div class="content-grid">
+            <article class="content-card">
+                <h2 class="card-title">Historia e Bibliotekës</h2>
+                <p class="card-text">
+                    Biblioteka e Gjimnazit "Arif Halil Sulaj" u themelua me synimin e lartë për t'i ofruar 
+                    çdo nxënësi aksesin ndaj dijes dhe kulturës. Emërtuar pas atdhetarit dhe intelektualit 
+                    shqiptar Arif Halil Sulaj, shkolla e mban si trashëgimi krenare traditën e arsimit cilësor.
+                </p>
+                <p class="card-text">
+                    Gjatë dekadave, fondi i bibliotekës është rritur vazhdimisht me vepra të letërsisë shqipe 
+                    dhe botërore, teksteve shkencore, enciklopedive dhe vëllimeve historike.
+                </p>
+                <p class="card-text">
+                    Sot, me portalin dixhital, ky thesar bëhet edhe më i aksesueshëm — duke bashkuar 
+                    tradicionin e librit së letërs me mundësitë e teknologjisë moderne.
+                </p>
+            </article>
+
+            <aside class="content-card">
+                <h2 class="card-title">Informacione Praktike</h2>
+                
+                <ul class="info-list">
+                    <li class="info-item">
+                        <div class="info-icon">T</div>
+                        <div class="info-content">
+                            <h4>Orari</h4>
+                            <p>E Hënë – E Premte: 08:00 – 14:00</p>
+                        </div>
+                    </li>
+                    <li class="info-item">
+                        <div class="info-icon">L</div>
+                        <div class="info-content">
+                            <h4>Vendndodhja</h4>
+                            <p>Gjimnazi Arif Halil Sulaj, Shqipëri</p>
+                        </div>
+                    </li>
+                    <li class="info-item">
+                        <div class="info-icon">B</div>
+                        <div class="info-content">
+                            <h4>Koleksioni</h4>
+                            <p>Mbi 500 vëllime librash</p>
+                        </div>
+                    </li>
+                    <li class="info-item">
+                        <div class="info-icon">N</div>
+                        <div class="info-content">
+                            <h4>Të Shërbyer</h4>
+                            <p>Qindra nxënës çdo vit</p>
+                        </div>
+                    </li>
+                </ul>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <p class="footer-quote">"Dijet janë dritarja drejt së ardhmes."</p>
+        <p class="footer-copy">© 2026 Gjimnazi Arif Halil Sulaj · Të gjitha të drejtat e rezervuara</p>
+    </footer>
+</body>
+</html>

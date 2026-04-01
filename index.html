@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteka A.H.S | Arkivi i Dijes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #12100e;
+            --bg-secondary: #1a1714;
+            --bg-card: #221e1a;
+            --bg-wood: #2d2722;
+            --wood-dark: #1f1a16;
+            --wood-light: #4a3f36;
+            --leather: #5a4a3d;
+            --leather-dark: #3d3229;
+            --parchment: #e8dcc8;
+            --parchment-bright: #f5e6d3;
+            --parchment-dim: #b8a896;
+            --ink: #1a1a1a;
+            --gold-dim: #a68b6c;
+            --gold-bright: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.3);
+            --success: #4a7c59;
+            --success-bright: #5a9a6e;
+            --success-glow: rgba(74, 124, 89, 0.4);
+            --error: #8b4545;
+            --error-bright: #a85a5a;
+            --error-glow: rgba(139, 69, 69, 0.4);
+            --shadow: rgba(0,0,0,0.6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--bg-primary);
+            color: var(--parchment);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                repeating-linear-gradient(90deg, transparent, transparent 100px, rgba(212,175,55,0.02) 100px, rgba(212,175,55,0.02) 101px),
+                repeating-linear-gradient(0deg, transparent, transparent 100px, rgba(212,175,55,0.02) 100px, rgba(212,175,55,0.02) 101px);
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0; width: 100%;
+            background: linear-gradient(180deg, var(--wood-dark) 0%, var(--bg-primary) 100%);
+            border-bottom: 2px solid var(--wood-light);
+            box-shadow: 0 4px 30px var(--shadow), 0 0 20px rgba(0,0,0,0.8);
+            z-index: 100;
+            padding: 0.75rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--parchment);
+            border: 2px solid var(--gold-dim);
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(135deg, var(--leather-dark) 0%, var(--wood-dark) 100%);
+            box-shadow: 0 0 15px rgba(212,175,55,0.1), inset 0 0 20px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, var(--gold-dim), transparent, var(--gold-dim));
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .logo-icon {
+            width: 45px; height: 45px;
+            border: 2px solid var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--gold-bright);
+            background: var(--wood-dark);
+            box-shadow: 0 0 10px var(--gold-glow);
+            text-shadow: 0 0 10px var(--gold-bright);
+        }
+
+        .logo-text { 
+            font-family: 'Cinzel', serif; 
+            font-size: 1.1rem; 
+            letter-spacing: 0.15em; 
+            color: var(--parchment-bright);
+            text-shadow: 0 0 10px rgba(245,230,211,0.3);
+        }
+        .logo-subtext { 
+            font-family: 'Cinzel', serif; 
+            font-size: 0.75rem; 
+            color: var(--gold-dim); 
+            letter-spacing: 0.2em; 
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Cinzel', serif;
+            text-decoration: none;
+            color: var(--parchment-dim);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.75rem 1.25rem;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 1px solid var(--gold-bright);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .nav-links a:hover, .nav-links a.active { 
+            color: var(--gold-bright); 
+            text-shadow: 0 0 8px var(--gold-glow);
+        }
+        .nav-links a:hover::before, .nav-links a.active::before { opacity: 1; }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: 
+                radial-gradient(ellipse at 30% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(139, 69, 69, 0.1) 0%, transparent 40%),
+                radial-gradient(ellipse at 50% 50%, rgba(74, 124, 89, 0.05) 0%, transparent 60%),
+                linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            padding: 6rem 2rem 4rem;
+            overflow: hidden;
+        }
+
+        /* Ornate frame */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 120px; left: 3rem; right: 3rem; bottom: 3rem;
+            border: 1px solid var(--wood-light);
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 130px; left: 3.5rem; right: 3.5rem; bottom: 3.5rem;
+            border: 1px solid var(--gold-dim);
+            pointer-events: none;
+            opacity: 0.2;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--leather-dark);
+            border: 1px solid var(--error);
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--error-bright);
+            margin-bottom: 2.5rem;
+            box-shadow: 0 0 15px var(--error-glow), inset 0 0 10px rgba(139,69,69,0.2);
+            position: relative;
+        }
+
+        .status-badge::before {
+            content: '';
+            position: absolute;
+            top: -1px; left: -1px; right: -1px; bottom: -1px;
+            background: linear-gradient(45deg, var(--error), transparent, var(--error));
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .status-badge.open {
+            border-color: var(--success);
+            color: var(--success-bright);
+            box-shadow: 0 0 15px var(--success-glow), inset 0 0 10px rgba(74,124,89,0.2);
+        }
+
+        .status-badge.open::before {
+            background: linear-gradient(45deg, var(--success), transparent, var(--success));
+        }
+
+        .status-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(0.9); }
+        }
+
+        .hero-school {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            color: var(--gold-bright);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .hero-school::before, .hero-school::after {
+            content: '◆';
+            margin: 0 1rem;
+            color: var(--gold-dim);
+            font-size: 0.6rem;
+            vertical-align: middle;
+        }
+
+        .hero-title-wrapper {
+            position: relative;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            color: var(--parchment-bright);
+            text-shadow: 
+                0 0 20px rgba(245,230,211,0.3),
+                0 0 40px rgba(245,230,211,0.1),
+                4px 4px 10px rgba(0,0,0,0.8);
+            position: relative;
+            line-height: 1.1;
+        }
+
+        .hero-title-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+            box-shadow: 0 0 15px var(--gold-bright);
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-style: italic;
+            color: var(--gold-bright);
+            margin-bottom: 2rem;
+            font-weight: 400;
+            text-shadow: 0 0 15px var(--gold-glow);
+            letter-spacing: 0.1em;
+        }
+
+        .hero-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--parchment);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.9;
+            position: relative;
+            padding: 0 2.5rem;
+            text-shadow: 0 0 5px rgba(232,220,200,0.2);
+        }
+
+        .hero-quote::before, .hero-quote::after {
+            content: '"';
+            position: absolute;
+            font-size: 4rem;
+            color: var(--gold-dim);
+            font-family: 'Cinzel', serif;
+            line-height: 1;
+            opacity: 0.5;
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .hero-quote::before { top: -1rem; left: 0; }
+        .hero-quote::after { bottom: -2.5rem; right: 0; }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 1.25rem 2.5rem;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--leather) 0%, var(--wood-dark) 100%);
+            color: var(--parchment-bright);
+            border: 1px solid var(--gold-bright);
+            box-shadow: 
+                0 0 15px var(--gold-glow),
+                0 4px 15px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before { left: 100%; }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 0 25px var(--gold-glow),
+                0 8px 25px rgba(0,0,0,0.5);
+            color: var(--gold-bright);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--parchment-dim);
+            border: 1px solid var(--wood-light);
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gold-bright);
+            color: var(--gold-bright);
+            box-shadow: 0 0 15px var(--gold-glow), inset 0 0 10px rgba(212,175,55,0.1);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 2rem;
+            background: var(--bg-secondary);
+            position: relative;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            color: var(--gold-bright);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--wood-dark) 100%);
+            border: 1px solid var(--wood-light);
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px; right: 4px; bottom: 4px;
+            border: 1px solid var(--gold-dim);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold-bright);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 20px var(--gold-glow);
+        }
+
+        .feature-card:hover::before { opacity: 0.3; }
+        .feature-card:hover::after { opacity: 1; }
+
+        .feature-icon {
+            width: 60px; height: 60px;
+            border: 2px solid var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--gold-bright);
+            background: var(--wood-dark);
+            box-shadow: 0 0 15px var(--gold-glow);
+            text-shadow: 0 0 10px var(--gold-bright);
+        }
+
+        .feature-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.1em;
+            color: var(--parchment-bright);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 5px rgba(245,230,211,0.2);
+        }
+
+        .feature-description {
+            color: var(--parchment-dim);
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .feature-link {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            color: var(--gold-dim);
+            text-decoration: none;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        .feature-link:hover {
+            color: var(--gold-bright);
+            border-bottom-color: var(--gold-bright);
+            text-shadow: 0 0 8px var(--gold-glow);
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            background: var(--bg-primary);
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 5rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            letter-spacing: 0.1em;
+            color: var(--gold-bright);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 1rem;
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .about-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 80px; height: 2px;
+            background: linear-gradient(90deg, var(--gold-bright), transparent);
+            box-shadow: 0 0 10px var(--gold-bright);
+        }
+
+        .about-content p {
+            color: var(--parchment);
+            line-height: 2;
+            margin-bottom: 1.5rem;
+            font-size: 1.15rem;
+            text-shadow: 0 0 3px rgba(232,220,200,0.1);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--leather-dark) 0%, var(--wood-dark) 100%);
+            border: 1px solid var(--wood-light);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px; right: 4px; bottom: 4px;
+            border: 1px solid var(--gold-dim);
+            opacity: 0.2;
+        }
+
+        .stat-number {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: var(--gold-bright);
+            display: block;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        .stat-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            color: var(--parchment-dim);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .about-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .candles {
+            display: flex;
+            gap: 2rem;
+            padding: 2rem;
+            background: var(--wood-dark);
+            border: 1px solid var(--wood-light);
+            box-shadow: 0 0 30px rgba(0,0,0,0.5), inset 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .candle {
+            width: 32px; height: 90px;
+            background: linear-gradient(180deg, #f5e6d3 0%, #e8dcc8 50%, #c4b5a0 100%);
+            position: relative;
+            box-shadow: 0 0 40px rgba(255,200,100,0.2);
+        }
+
+        .candle::before {
+            content: '';
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px; height: 22px;
+            background: radial-gradient(ellipse at 30% 20%, #fff 0%, #ffaa33 30%, #ff6600 70%, #cc3300 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 3s infinite alternate;
+            box-shadow: 
+                0 0 30px #ff9500,
+                0 0 60px #ff6600,
+                0 0 90px rgba(255,102,0,0.3);
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(-3deg); opacity: 1; }
+            25% { transform: translateX(-50%) scale(1.08) rotate(3deg); opacity: 0.9; }
+            50% { transform: translateX(-50%) scale(0.95) rotate(-2deg); opacity: 1; }
+            75% { transform: translateX(-50%) scale(1.05) rotate(2deg); opacity: 0.85; }
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--wood-dark) 100%);
+            border: 1px solid var(--wood-light);
+            padding: 2.5rem;
+            position: relative;
+            max-width: 380px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .quote-box::before {
+            content: '';
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px solid var(--gold-dim);
+            opacity: 0.15;
+        }
+
+        .quote-icon {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: var(--gold-dim);
+            line-height: 1;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--parchment-bright);
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 5px rgba(245,230,211,0.2);
+        }
+
+        .quote-author {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            color: var(--gold-bright);
+            letter-spacing: 0.1em;
+            text-shadow: 0 0 5px var(--gold-glow);
+        }
+
+        /* Schedule Bar */
+        .schedule-bar {
+            background: linear-gradient(180deg, var(--wood-dark) 0%, var(--bg-wood) 100%);
+            border-top: 2px solid var(--wood-light);
+            border-bottom: 2px solid var(--wood-light);
+            padding: 2rem;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.3);
+        }
+
+        .schedule-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .schedule-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .schedule-icon {
+            width: 65px; height: 65px;
+            border: 2px solid var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.75rem;
+            color: var(--gold-bright);
+            background: var(--leather-dark);
+            box-shadow: 0 0 20px var(--gold-glow);
+            text-shadow: 0 0 10px var(--gold-bright);
+        }
+
+        .schedule-text h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.1em;
+            color: var(--parchment-bright);
+            margin-bottom: 0.25rem;
+            text-shadow: 0 0 5px rgba(245,230,211,0.2);
+        }
+
+        .schedule-text p {
+            color: var(--parchment);
+            font-size: 1rem;
+        }
+
+        .schedule-text .closed {
+            color: var(--error-bright);
+            font-weight: 600;
+            text-shadow: 0 0 5px var(--error-glow);
+        }
+
+        .schedule-text .open {
+            color: var(--success-bright);
+            font-weight: 600;
+            text-shadow: 0 0 5px var(--success-glow);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--wood-light);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .footer-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.35rem;
+            color: var(--parchment);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(232,220,200,0.2);
+        }
+
+        .footer-copy {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            color: var(--wood-light);
+            letter-spacing: 0.15em;
+        }
+
+        @media (max-width: 1024px) {
+            .features-grid { grid-template-columns: 1fr; }
+            .about-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 3.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.6rem; }
+            .schedule-content { flex-direction: column; text-align: center; gap: 1.5rem; }
+            .stats { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">A</div>
+                <div>
+                    <div class="logo-text">BIBLIOTEKA</div>
+                    <div class="logo-subtext">A.H.S</div>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Faqja Kryesore</a></li>
+                <li><a href="katalogu.html">Librat</a></li>
+                <li><a href="huazo.html">Huazo</a></li>
+                <li><a href="dhuro.html">Dhuro</a></li>
+                <li><a href="rekomandime.html">Rekomandime</a></li>
+                <li><a href="rregullat.html">Rregullat</a></li>
+                <li><a href="rrethnesh.html">Rreth Nesh</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="status-badge" id="libraryStatus">
+                    <span class="status-dot"></span>
+                    <span id="statusText">E MBYLLUR</span>
+                </div>
+                
+                <div class="hero-school">Gjimnazi Arif Halil Sulaj</div>
+                
+                <div class="hero-title-wrapper">
+                    <h1 class="hero-title">BIBLIOTEKA</h1>
+                </div>
+                
+                <h2 class="hero-subtitle">Arkivi i Dijes</h2>
+                
+                <p class="hero-quote">
+                    Mirëse erdhët në arkivin e dijes. Çdo libër është një dritare drejt një bote tjetër.
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="katalogu.html" class="btn btn-primary">Eksploro Katalogun</a>
+                    <a href="rregullat.html" class="btn btn-secondary">Orari & Rregullat</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">Sherbimet Tona</div>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">I</div>
+                        <h3 class="feature-title">Huazo Libër</h3>
+                        <p class="feature-description">
+                            Rezervoni librin tuaj të preferuar dhe merreni brenda orarit të bibliotekës.
+                        </p>
+                        <a href="huazo.html" class="feature-link">Shiko →</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">II</div>
+                        <h3 class="feature-title">Dhuro Libër</h3>
+                        <p class="feature-description">
+                            Pasuroni fondin tonë duke dhuruar libra nga biblioteka juaj personale.
+                        </p>
+                        <a href="dhuro.html" class="feature-link">Shiko →</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">III</div>
+                        <h3 class="feature-title">Rekomandime</h3>
+                        <p class="feature-description">
+                            Nuk dini çfarë të lexoni? Gjeni librin sipas gjendjes suaj shpirtërore.
+                        </p>
+                        <a href="rekomandime.html" class="feature-link">Shiko →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2>Historia e një Arkivi të Gjallë</h2>
+                    <p>
+                        Biblioteka e Gjimnazit "Arif Halil Sulaj" është qendra kulturore dhe intelektuale e shkollës sonë. 
+                        E themeluar me qëllim ngritjen shpirtërore dhe akademike të nxënësve.
+                    </p>
+                    <p>
+                        Portali dixhital u mundëson nxënësve të eksplorojnë katalogun, të huazojnë libra dhe të kontribuojnë 
+                        me dhurime — duke e mbajtur gjallë frymën e leximit brez pas brezi.
+                    </p>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Libra</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">20+</span>
+                            <span class="stat-label">Zhanre</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">65</span>
+                            <span class="stat-label">Vite Histori</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-visual">
+                    <div class="candles">
+                        <div class="candle"></div>
+                        <div class="candle"></div>
+                        <div class="candle"></div>
+                    </div>
+                    
+                    <div class="quote-box">
+                        <div class="quote-icon">"</div>
+                        <p class="quote-text">
+                            Ai që lexon, jeton njëqind jetë. Ai që nuk lexon, jeton vetëm një.
+                        </p>
+                        <div class="quote-author">— George R.R. Martin</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="schedule-bar">
+            <div class="schedule-content">
+                <div class="schedule-info">
+                    <div class="schedule-icon">T</div>
+                    <div class="schedule-text">
+                        <h4>Orari i Bibliotekës</h4>
+                        <p id="scheduleText">E Hënë – E Premte: 08:00 – 14:00 · Fundjavë: <span class="closed">Mbyllur</span></p>
+                    </div>
+                </div>
+                <div>
+                    <a href="rregullat.html" class="btn btn-secondary">Shiko Rregullat</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p class="footer-quote">"Dhoma pa libra është si trupi pa shpirt."</p>
+        <p class="footer-copy">© 2026 Gjimnazi Arif Halil Sulaj · Të gjitha të drejtat e rezervuara</p>
+    </footer>
+
+    <script>
+        function updateStatus() {
+            const now = new Date();
+            const day = now.getDay();
+            const hour = now.getHours();
+            
+            const badge = document.getElementById('libraryStatus');
+            const text = document.getElementById('statusText');
+            const scheduleText = document.getElementById('scheduleText');
+            
+            const isWeekend = day === 0 || day === 6;
+            const isOpenHours = hour >= 8 && hour < 14;
+            const isOpen = !isWeekend && isOpenHours;
+            
+            if (isOpen) {
+                badge.classList.add('open');
+                text.textContent = 'E HAPUR';
+                scheduleText.innerHTML = 'E Hënë – E Premte: 08:00 – 14:00 · Statusi: <span class="open">I Hapur</span>';
+            } else {
+                badge.classList.remove('open');
+                if (isWeekend) {
+                    text.textContent = 'E MBYLLUR - Fundjavë';
+                    scheduleText.innerHTML = 'E Hënë – E Premte: 08:00 – 14:00 · Statusi: <span class="closed">Mbyllur (Fundjavë)</span>';
+                } else if (hour < 8) {
+                    text.textContent = 'E MBYLLUR - Hapet së shpejti';
+                    scheduleText.innerHTML = 'E Hënë – E Premte: 08:00 – 14:00 · Statusi: <span class="closed">Mbyllur (Hapet në 08:00)</span>';
+                } else {
+                    text.textContent = 'E MBYLLUR - Jashtë orarit';
+                    scheduleText.innerHTML = 'E Hënë – E Premte: 08:00 – 14:00 · Statusi: <span class="closed">Mbyllur (Hapet nesër)</span>';
+                }
+            }
+        }
+        updateStatus();
+        // Update every minute
+        setInterval(updateStatus, 60000);
+    </script>
+</body>
+</html>

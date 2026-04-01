@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalogu | Biblioteka A.H.S</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #12100e;
+            --bg-secondary: #1a1714;
+            --bg-card: #221e1a;
+            --bg-wood: #2d2722;
+            --wood-dark: #1f1a16;
+            --wood-light: #4a3f36;
+            --leather: #5a4a3d;
+            --leather-dark: #3d3229;
+            --parchment: #e8dcc8;
+            --parchment-bright: #f5e6d3;
+            --parchment-dim: #b8a896;
+            --ink: #1a1a1a;
+            --gold-dim: #a68b6c;
+            --gold-bright: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.3);
+            --success: #4a7c59;
+            --success-bright: #5a9a6e;
+            --success-glow: rgba(74, 124, 89, 0.4);
+            --error: #8b4545;
+            --error-bright: #a85a5a;
+            --error-glow: rgba(139, 69, 69, 0.4);
+            --shadow: rgba(0,0,0,0.6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--bg-primary);
+            color: var(--parchment);
+            line-height: 1.7;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: repeating-linear-gradient(90deg, transparent, transparent 100px, rgba(212,175,55,0.02) 100px, rgba(212,175,55,0.02) 101px);
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0; width: 100%;
+            background: linear-gradient(180deg, var(--wood-dark) 0%, var(--bg-primary) 100%);
+            border-bottom: 2px solid var(--wood-light);
+            box-shadow: 0 4px 30px var(--shadow);
+            z-index: 100;
+            padding: 0.75rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--parchment);
+            border: 2px solid var(--gold-dim);
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(135deg, var(--leather-dark) 0%, var(--wood-dark) 100%);
+            box-shadow: 0 0 15px rgba(212,175,55,0.1);
+        }
+
+        .logo-icon {
+            width: 45px; height: 45px;
+            border: 2px solid var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--gold-bright);
+            background: var(--wood-dark);
+            box-shadow: 0 0 10px var(--gold-glow);
+            text-shadow: 0 0 10px var(--gold-bright);
+        }
+
+        .logo-text { font-family: 'Cinzel', serif; font-size: 1.1rem; letter-spacing: 0.15em; color: var(--parchment-bright); text-shadow: 0 0 10px rgba(245,230,211,0.3); }
+        .logo-subtext { font-family: 'Cinzel', serif; font-size: 0.75rem; color: var(--gold-dim); letter-spacing: 0.2em; }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Cinzel', serif;
+            text-decoration: none;
+            color: var(--parchment-dim);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.75rem 1.25rem;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 1px solid var(--gold-bright);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: var(--gold-bright); text-shadow: 0 0 8px var(--gold-glow); }
+        .nav-links a:hover::before, .nav-links a.active::before { opacity: 1; }
+
+        /* Main Content */
+        main { margin-top: 100px; min-height: calc(100vh - 100px); padding: 3rem 2rem; }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+            border: 1px solid var(--wood-light);
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid var(--gold-dim);
+            opacity: 0.15;
+        }
+
+        .page-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            letter-spacing: 0.15em;
+            color: var(--parchment-bright);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(245,230,211,0.3);
+        }
+
+        .page-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--parchment);
+            text-shadow: 0 0 5px rgba(232,220,200,0.2);
+        }
+
+        /* Search & Filters */
+        .controls {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--wood-dark) 100%);
+            border: 1px solid var(--wood-light);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 1rem 1.5rem 1rem 3rem;
+            background: var(--wood-dark);
+            border: 1px solid var(--wood-light);
+            color: var(--parchment-bright);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 15px var(--gold-glow), inset 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        .search-box::before {
+            content: '⌕';
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--gold-bright);
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .filter-group { display: flex; gap: 1rem; }
+
+        .filter-btn {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 1rem 1.5rem;
+            background: var(--wood-dark);
+            border: 1px solid var(--wood-light);
+            color: var(--parchment-dim);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--gold-bright);
+            color: var(--gold-bright);
+            box-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        /* Books Grid */
+        .books-container { max-width: 1400px; margin: 0 auto; }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .book-card {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--wood-dark) 100%);
+            border: 1px solid var(--wood-light);
+            position: relative;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: 6px; left: 6px; right: 6px; bottom: 6px;
+            border: 1px solid var(--gold-dim);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold-bright);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5), 0 0 20px var(--gold-glow);
+        }
+
+        .book-card:hover::before { opacity: 0.25; }
+
+        .book-spine {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 12px;
+            background: linear-gradient(90deg, var(--wood-dark), var(--wood-light));
+            border-right: 2px solid var(--gold-dim);
+            box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+        }
+
+        .book-content {
+            padding: 2rem 2rem 2rem 2.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-status {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            padding: 0.5rem 1rem;
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .book-status.available {
+            color: var(--success-bright);
+            border-color: var(--success);
+            background: rgba(74, 124, 89, 0.15);
+            text-shadow: 0 0 5px var(--success-glow);
+            box-shadow: 0 0 15px var(--success-glow);
+        }
+
+        .book-status.borrowed {
+            color: var(--error-bright);
+            border-color: var(--error);
+            background: rgba(139, 69, 69, 0.15);
+            text-shadow: 0 0 5px var(--error-glow);
+            box-shadow: 0 0 15px var(--error-glow);
+        }
+
+        .book-icon {
+            width: 55px;
+            height: 70px;
+            border: 2px solid var(--gold-bright);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.75rem;
+            color: var(--gold-bright);
+            background: var(--wood-dark);
+            position: relative;
+            box-shadow: 0 0 15px var(--gold-glow);
+            text-shadow: 0 0 10px var(--gold-bright);
+        }
+
+        .book-icon::after {
+            content: '';
+            position: absolute;
+            right: 6px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gold-dim);
+            opacity: 0.5;
+        }
+
+        .book-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            letter-spacing: 0.05em;
+            color: var(--parchment-bright);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+            text-shadow: 0 0 5px rgba(245,230,211,0.2);
+        }
+
+        .book-author {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--gold-bright);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 5px var(--gold-glow);
+        }
+
+        .book-meta {
+            margin-top: auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--wood-light);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .meta-item { text-align: center; }
+
+        .meta-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.65rem;
+            color: var(--parchment-dim);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .meta-value {
+            font-size: 0.95rem;
+            color: var(--parchment);
+        }
+
+        .book-actions {
+            padding: 1rem 2rem 2rem 2.5rem;
+        }
+
+        .btn-borrow {
+            width: 100%;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--leather) 0%, var(--wood-dark) 100%);
+            border: 1px solid var(--gold-dim);
+            color: var(--parchment);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-borrow:hover:not(:disabled) {
+            background: var(--success);
+            border-color: var(--success-bright);
+            color: var(--parchment-bright);
+            box-shadow: 0 0 20px var(--success-glow);
+        }
+
+        .btn-borrow:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            border-color: var(--error);
+            color: var(--error-bright);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--wood-light);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--parchment);
+            text-shadow: 0 0 10px rgba(232,220,200,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .controls { flex-direction: column; }
+            .search-box { min-width: 100%; }
+            .books-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">A</div>
+                <div>
+                    <div class="logo-text">BIBLIOTEKA</div>
+                    <div class="logo-subtext">A.H.S</div>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Faqja Kryesore</a></li>
+                <li><a href="katalogu.html" class="active">Librat</a></li>
+                <li><a href="huazo.html">Huazo</a></li>
+                <li><a href="dhuro.html">Dhuro</a></li>
+                <li><a href="rekomandime.html">Rekomandime</a></li>
+                <li><a href="rregullat.html">Rregullat</a></li>
+                <li><a href="rrethnesh.html">Rreth Nesh</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="page-header">
+            <h1 class="page-title">Katalogu i Librave</h1>
+            <p class="page-subtitle">Eksploroni koleksionin tonë të pasur të letërsisë, shkencës dhe historisë</p>
+        </div>
+
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Kërko sipas titullit ose autorit..." onkeyup="filterBooks()">
+            </div>
+            <div class="filter-group">
+                <button class="filter-btn active" onclick="setFilter('all')">Të Gjitha</button>
+                <button class="filter-btn" onclick="setFilter('available')">Të Lirë</button>
+                <button class="filter-btn" onclick="setFilter('borrowed')">Të Huazuar</button>
+            </div>
+        </div>
+
+        <div class="books-container">
+            <div class="books-grid" id="booksGrid"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p class="footer-quote">"Librat janë miqtë më të mirë të njeriut."</p>
+    </footer>
+
+    <script>
+        const books = [
+            // Origjinalët
+            { id: 1, title: "Fjalori i Shqipes së Sotme", author: "Akademia e Shkencave", genre: "Gjuhësi", year: 2006, status: "available", condition: "Shkëlqyeshëm" },
+            { id: 2, title: "Lahuta e Malcísë", author: "Gjergj Fishta", genre: "Epik", year: 1937, status: "available", condition: "Mirë" },
+            { id: 3, title: "Kush e solli Doruntinën", author: "Ismail Kadare", genre: "Mister", year: 1980, status: "borrowed", condition: "Shkëlqyeshëm" },
+            { id: 4, title: "Përbindëshi", author: "Ismail Kadare", genre: "Roman", year: 1965, status: "available", condition: "Mirë" },
+            { id: 5, title: "Kronikë në Gur", author: "Ismail Kadare", genre: "Histori", year: 1971, status: "available", condition: "Shkëlqyeshëm" },
+            { id: 6, title: "Iliada", author: "Homer", genre: "Epik", year: "P.e.s.", status: "available", condition: "Mirë" },
+            
+            // Të rinj - Klasikë Botërorë
+            { id: 7, title: "Komedia Hyjnore", author: "Dante Alighieri", genre: "Epik", year: 1320, status: "available", condition: "Shkëlqyeshëm" },
+            { id: 8, title: "Zotëri i Xha Gorioit", author: "Honoré de Balzac", genre: "Roman", year: 1835, status: "available", condition: "Mirë" },
+            { id: 9, title: "Zonja Bovari", author: "Gustave Flaubert", genre: "Roman", year: 1856, status: "available", condition: "Shkëlqyeshëm" },
+            { id: 10, title: "Medea", author: "Euripid", genre: "Dramë", year: "P.e.s.", status: "borrowed", condition: "Mirë" },
+            { id: 11, title: "Odisea", author: "Homer", genre: "Epik", year: "P.e.s.", status: "available", condition: "Mirë" },
+            { id: 12, title: "Antigona", author: "Sofokliu", genre: "Dramë", year: "P.e.s.", status: "available", condition: "Shkëlqyeshëm" },
+            { id: 13, title: "Oresteia", author: "Eshili", genre: "Dramë", year: "P.e.s.", status: "available", condition: "Mirë" },
+            { id: 14, title: "Edip Mbret", author: "Sofokliu", genre: "Dramë", year: "P.e.s.", status: "borrowed", condition: "Shkëlqyeshëm" },
+            { id: 15, title: "Bishti i Diellit", author: "Migjeni", genre: "Poezi", year: 1933, status: "available", condition: "Mirë" },
+            { id: 16, title: "Vepra të zgjedhura", author: "Naim Frashëri", genre: "Poezi", year: 1900, status: "available", condition: "Shkëlqyeshëm" },
+            { id: 17, title: "Gjithësia në një grusht", author: "Gjergj Fishta", genre: "Poezi", year: 1925, status: "available", condition: "Mirë" },
+            { id: 18, title: "Anës lumenjve", author: "Migjeni", genre: "Poezi", year: 1935, status: "available", condition: "Shkëlqyeshëm" },
+            { id: 19, title: "Këngë të rinis", author: "Lasgush Poradeci", genre: "Poezi", year: 1937, status: "borrowed", condition: "Mirë" },
+            { id: 20, title: "Himni i Flamurit", author: "Asdreni", genre: "Poezi", year: 1912, status: "available", condition: "Shkëlqyeshëm" },
+            { id: 21, title: "Faust", author: "Johann Wolfgang von Goethe", genre: "Dramë", year: 1808, status: "available", condition: "Mirë" },
+            { id: 22, title: "Krim dhe Ndëshkim", author: "Fjodor Dostojevski", genre: "Roman", year: 1866, status: "available", condition: "Shkëlqyeshëm" },
+            { id: 23, title: "Lufta dhe Paqja", author: "Lev Tolstoi", genre: "Roman", year: 1869, status: "borrowed", condition: "Mirë" },
+            { id: 24, title: "Gjenerali i Ushtrisë së Vdekur", author: "Ismail Kadare", genre: "Roman", year: 1963, status: "available", condition: "Shkëlqyeshëm" },
+            { id: 25, title: "Pranvera e Vonuar", author: "Ismail Kadare", genre: "Roman", year: 1973, status: "available", condition: "Mirë" },
+            { id: 26, title: "Nëntori i një kryeqyteti", author: "Ismail Kadare", genre: "Histori", year: 1975, status: "available", condition: "Shkëlqyeshëm" }
+        ];
+
+        let currentFilter = 'all';
+
+        function renderBooks(searchTerm = '') {
+            const grid = document.getElementById('booksGrid');
+            let filtered = books.filter(book => {
+                const matchesSearch = book.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                                    book.author.toLowerCase().includes(searchTerm.toLowerCase());
+                const matchesFilter = currentFilter === 'all' || book.status === currentFilter;
+                return matchesSearch && matchesFilter;
+            });
+
+            grid.innerHTML = filtered.map(book => `
+                <div class="book-card">
+                    <div class="book-spine"></div>
+                    <div class="book-content">
+                        <div class="book-status ${book.status}">
+                            ${book.status === 'available' ? 'E Lirë' : 'E Huazuar'}
+                        </div>
+                        <div class="book-icon">${book.title.charAt(0)}</div>
+                        <h3 class="book-title">${book.title}</h3>
+                        <p class="book-author">${book.author}</p>
+                        <div class="book-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Zhanri</span>
+                                <span class="meta-value">${book.genre}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Viti</span>
+                                <span class="meta-value">${book.year}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Gjendja</span>
+                                <span class="meta-value">${book.condition}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-borrow" ${book.status !== 'available' ? 'disabled' : ''} onclick="borrowBook(${book.id})">
+                            ${book.status === 'available' ? 'Huazo' : 'E Padisponueshme'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterBooks() {
+            const searchTerm = document.getElementById('searchInput').value;
+            renderBooks(searchTerm);
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderBooks(document.getElementById('searchInput').value);
+        }
+
+        function borrowBook(id) {
+            window.location.href = `huazo.html?book=${id}`;
+        }
+
+        renderBooks();
+    </script>
+</body>
+</html>

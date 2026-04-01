@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rregullat | Biblioteka A.H.S</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0c0c0d;
+            --bg-secondary: #141415;
+            --bg-card: #1a1816;
+            --bg-wood: #2a2420;
+            --wood-dark: #1f1a16;
+            --wood-light: #3d3229;
+            --leather: #4a3f35;
+            --leather-dark: #2d2620;
+            --parchment: #f5e6d3;
+            --parchment-dim: #c9b8a0;
+            --ink: #1a1a1a;
+            --gold-dim: #b8956f;
+            --gold-muted: #d4b896;
+            --gold-bright: #ffd700;
+            --gold-glow: rgba(255, 215, 0, 0.3);
+            --blood: #8b4444;
+            --shadow: rgba(0,0,0,0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--bg-primary);
+            color: var(--parchment);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(0,0,0,0.03) 50px, rgba(0,0,0,0.03) 51px);
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0; width: 100%;
+            background: linear-gradient(180deg, var(--wood-dark) 0%, var(--bg-primary) 100%);
+            border-bottom: 3px solid var(--wood-light);
+            box-shadow: 0 4px 20px var(--shadow);
+            z-index: 100;
+            padding: 0.75rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--parchment);
+            border: 2px solid var(--gold-dim);
+            padding: 0.5rem 1.5rem;
+            background: var(--leather-dark);
+        }
+
+        .logo-icon {
+            width: 45px; height: 45px;
+            border: 2px solid var(--gold-dim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--gold-bright);
+            background: var(--wood-dark);
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .logo-text { 
+            font-family: 'Cinzel', serif; 
+            font-size: 1.1rem; 
+            letter-spacing: 0.15em; 
+            color: var(--gold-bright); 
+            text-shadow: 0 0 15px var(--gold-glow);
+        }
+        .logo-subtext { 
+            font-family: 'Cinzel', serif; 
+            font-size: 0.75rem; 
+            color: var(--parchment-dim); 
+            letter-spacing: 0.2em; 
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Cinzel', serif;
+            text-decoration: none;
+            color: var(--parchment-dim);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.75rem 1.25rem;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 1px solid var(--wood-light);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active { 
+            color: var(--gold-bright); 
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+        .nav-links a:hover::before, .nav-links a.active::before { opacity: 1; }
+        .nav-links a.active { 
+            background: rgba(139, 115, 85, 0.1); 
+            box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.05);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 100px;
+            min-height: calc(100vh - 100px);
+            padding: 4rem 2rem;
+            background: 
+                radial-gradient(ellipse at top, rgba(139, 115, 85, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom, rgba(139, 68, 68, 0.05) 0%, transparent 50%),
+                var(--bg-primary);
+        }
+
+        .rules-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 3rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .schedule-card {
+            background: var(--bg-card);
+            border: 1px solid var(--wood-light);
+            padding: 2rem;
+            position: relative;
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.3),
+                inset 0 0 30px rgba(139, 115, 85, 0.03);
+        }
+
+        .schedule-card::before {
+            content: '';
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px solid var(--wood-light);
+            opacity: 0.2;
+        }
+
+        .schedule-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            letter-spacing: 0.1em;
+            color: var(--gold-bright);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .schedule-title::before {
+            content: 'T';
+            width: 30px; height: 30px;
+            border: 1px solid var(--gold-dim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: var(--gold-bright);
+            text-shadow: 0 0 10px var(--gold-glow);
+            box-shadow: 0 0 10px rgba(184, 149, 111, 0.2);
+        }
+
+        .schedule-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--wood-light);
+            transition: all 0.3s ease;
+        }
+
+        .schedule-row:hover {
+            background: rgba(139, 115, 85, 0.05);
+        }
+
+        .schedule-row:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-day {
+            color: var(--parchment-dim);
+            transition: all 0.3s ease;
+        }
+
+        .schedule-row:hover .schedule-day {
+            color: var(--parchment);
+            text-shadow: 0 0 5px rgba(245, 230, 211, 0.2);
+        }
+
+        .schedule-time {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            color: var(--parchment);
+            text-shadow: 0 0 5px rgba(245, 230, 211, 0.1);
+        }
+
+        .schedule-row.closed .schedule-time {
+            color: var(--blood);
+            text-shadow: 0 0 10px rgba(139, 68, 68, 0.3);
+            font-weight: 600;
+        }
+
+        /* Rules Content */
+        .rules-content {
+            background: var(--bg-card);
+            border: 1px solid var(--wood-light);
+            padding: 3rem;
+            position: relative;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.4),
+                inset 0 0 60px rgba(139, 115, 85, 0.03);
+        }
+
+        .rules-content::before {
+            content: '';
+            position: absolute;
+            top: 12px; left: 12px; right: 12px; bottom: 12px;
+            border: 1px solid var(--wood-light);
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .rules-content::after {
+            content: '';
+            position: absolute;
+            top: 20px; left: 20px; right: 20px; bottom: 20px;
+            border: 1px solid var(--gold-dim);
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .rules-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--wood-light);
+        }
+
+        .rules-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.9rem;
+            letter-spacing: 0.1em;
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-shadow: 
+                0 0 20px var(--gold-glow),
+                0 0 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .rules-title::before {
+            content: '!';
+            width: 40px; height: 40px;
+            border: 2px solid var(--blood);
+            color: var(--blood);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(139, 68, 68, 0.5);
+            box-shadow: 
+                0 0 20px rgba(139, 68, 68, 0.2),
+                inset 0 0 10px rgba(139, 68, 68, 0.1);
+            animation: pulse-alert 3s infinite;
+        }
+
+        @keyframes pulse-alert {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 20px rgba(139, 68, 68, 0.2),
+                    inset 0 0 10px rgba(139, 68, 68, 0.1);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 30px rgba(139, 68, 68, 0.4),
+                    inset 0 0 15px rgba(139, 68, 68, 0.2);
+            }
+        }
+
+        .rule-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--wood-light);
+            transition: all 0.3s ease;
+        }
+
+        .rule-item:hover {
+            background: rgba(139, 115, 85, 0.03);
+            margin-left: -1rem;
+            margin-right: -1rem;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            border-radius: 4px;
+        }
+
+        .rule-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .rule-number {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            color: var(--gold-bright);
+            min-width: 50px;
+            text-align: center;
+            padding-top: 0.25rem;
+            text-shadow: 
+                0 0 15px var(--gold-glow),
+                0 0 30px rgba(255, 215, 0, 0.2);
+            font-weight: 600;
+        }
+
+        .rule-text {
+            color: var(--parchment-dim);
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+
+        .rule-text strong {
+            color: var(--gold-muted);
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(212, 184, 150, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--wood-light);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--parchment-dim);
+            text-shadow: 0 0 10px rgba(245, 230, 211, 0.1);
+        }
+
+        @media (max-width: 1024px) {
+            .rules-container { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+        }
+
+        @media (max-width: 768px) {
+            .rules-content { padding: 2rem; }
+            .rule-item { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">A</div>
+                <div>
+                    <div class="logo-text">BIBLIOTEKA</div>
+                    <div class="logo-subtext">A.H.S</div>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Faqja Kryesore</a></li>
+                <li><a href="katalogu.html">Librat</a></li>
+                <li><a href="huazo.html">Huazo</a></li>
+                <li><a href="dhuro.html">Dhuro</a></li>
+                <li><a href="rekomandime.html">Rekomandime</a></li>
+                <li><a href="rregullat.html" class="active">Rregullat</a></li>
+                <li><a href="rrethnesh.html">Rreth Nesh</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="rules-container">
+            <aside class="sidebar">
+                <div class="schedule-card">
+                    <h3 class="schedule-title">Orari</h3>
+                    <div class="schedule-row">
+                        <span class="schedule-day">E Hënë</span>
+                        <span class="schedule-time">08:00 - 14:00</span>
+                    </div>
+                    <div class="schedule-row">
+                        <span class="schedule-day">E Martë</span>
+                        <span class="schedule-time">08:00 - 14:00</span>
+                    </div>
+                    <div class="schedule-row">
+                        <span class="schedule-day">E Mërkurë</span>
+                        <span class="schedule-time">08:00 - 14:00</span>
+                    </div>
+                    <div class="schedule-row">
+                        <span class="schedule-day">E Enjte</span>
+                        <span class="schedule-time">08:00 - 14:00</span>
+                    </div>
+                    <div class="schedule-row">
+                        <span class="schedule-day">E Premte</span>
+                        <span class="schedule-time">08:00 - 14:00</span>
+                    </div>
+                    <div class="schedule-row closed">
+                        <span class="schedule-day">Fundjavë</span>
+                        <span class="schedule-time">MBYLLUR</span>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="rules-content">
+                <div class="rules-header">
+                    <h1 class="rules-title">Rregullat e Arkivës</h1>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-number">I</div>
+                    <p class="rule-text">
+                        <strong>Kthimi i librave:</strong> Librat duhet të kthehen brenda 14 ditësh nga data e huazimit. 
+                        Vonesa në kthim dënon me gjobë prej 50 lekë për çdo ditë vonesë.
+                    </p>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-number">II</div>
+                    <p class="rule-text">
+                        <strong>Përgjegjësia:</strong> Nxënësi është përgjegjës i plotë për librin gjatë periudhës së huazimit. 
+                        Çdo dëmtim ose humbje duhet të raportohet menjëherë.
+                    </p>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-number">III</div>
+                    <p class="rule-text">
+                        <strong>Dëmtimet:</strong> Librat e dëmtuar ose të humbur duhet të zëvendësohen me kopje të reja 
+                        ose të paguhet vlera e tyre e tregut.
+                    </p>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-number">IV</div>
+                    <p class="rule-text">
+                        <strong>Limiti:</strong> Maksimumi i librave që mund të huazohen njëkohësisht është 2 libra për nxënës.
+                    </p>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-number">V</div>
+                    <p class="rule-text">
+                        <strong>Rezervimi:</strong> Libri i rezervuar duhet të merret brenda 24 orëve, përndryshe rezervimi anulohet.
+                    </p>
+                </div>
+
+                <div class="rule-item">
+                    <div class="rule-number">VI</div>
+                    <p class="rule-text">
+                        <strong>Sjellja:</strong> Në ambientet e bibliotekës duhet të ruhet qetësia dhe të respektohen 
+                        të tjerët që lexojnë.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p class="footer-quote">"Rregullat janë themeli i çdo institucioni të denjë."</p>
+    </footer>
+</body>
+</html>
